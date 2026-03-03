@@ -11,3 +11,9 @@ __pycache__/
 frontend/node_modules/
 frontend/.next/
 frontend/.vercel/
+
+# Secrets
+hf_write_token.txt
+hf_write_token
+.env
+.env.*
