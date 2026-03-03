@@ -3,8 +3,7 @@
 __pycache__/
 *.pyc
 
-# Tokens and Environment
-hf_write_token
+# Environment
 .env
 .env.*
 
