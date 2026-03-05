@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
+import { aleo } from "./fonts";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main
+      className="h-[100svh] overflow-hidden flex items-center justify-center px-4"
+      style={{
+        backgroundImage: "url(/assets/bg-landing.svg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div className="w-full max-w-4xl text-center">
+        <div className="flex items-center justify-center gap-[clamp(12px,4vw,40px)]">
+          <img
+            src="/assets/paw-left.svg"
+            alt="paw left"
+            className="w-[clamp(24px,3vw,40px)] h-[clamp(24px,3vw,40px)]"
+          />
+
+          <h1 className="text-[clamp(22px,4vw,40px)] font-semibold text-orange-600">
+            Cat vs Dog Classifier
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          <img
+            src="/assets/paw-right.svg"
+            alt="paw right"
+            className="w-[clamp(24px,3vw,40px)] h-[clamp(24px,3vw,40px)]"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <p
+          className={`${aleo.className} mt-[clamp(6px,1vh,10px)] text-[clamp(14px,2vw,18px)] font-medium italic text-black/70`}
+        >
+          Upload a photo, and let our model determine if it’s a dog or a cat!
+        </p>
+
+        <div className="mt-[clamp(14px,3vh,40px)] flex flex-col sm:flex-row items-center justify-center gap-[clamp(12px,3vw,24px)]">
+          <div className="w-[clamp(180px,40vw,256px)] rounded-2xl bg-white/80 shadow-lg p-[clamp(12px,2vw,20px)] border-2 border-orange-200">
+            <img
+              src="/assets/dog.png"
+              alt="Dog"
+              className="w-full h-[clamp(90px,18svh,160px)] object-cover rounded-xl"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="mt-3 text-[clamp(16px,2.2vw,20px)] font-bold text-black">
+              Dog
+            </div>
+          </div>
+
+          <div className="w-[clamp(180px,40vw,256px)] rounded-2xl bg-white/80 shadow-lg p-[clamp(12px,2vw,20px)] border-2 border-pink-200">
+            <img
+              src="/assets/cat.png"
+              alt="Cat"
+              className="w-full h-[clamp(90px,18svh,160px)] object-cover rounded-xl"
+            />
+            <div className="mt-3 text-[clamp(16px,2.2vw,20px)] font-bold text-black">
+              Cat
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+
+        <Link
+          href="/upload"
+          className="inline-flex items-center justify-center mt-[clamp(14px,3vh,40px)] px-[clamp(18px,4vw,32px)] py-[clamp(10px,2vh,16px)] rounded-full
+                     text-white font-semibold shadow-lg bg-gradient-to-r
+                     from-orange-500 to-pink-500 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:shadow-lg"
+        >
+          Start Classifying →
+        </Link>
+      </div>
+    </main>
   );
 }
