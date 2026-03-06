@@ -11,6 +11,7 @@ import { predictImage } from "../../lib/api";
 import AppTitle from "../../components/AppTitle";
 import BackButton from "../../components/BackButton";
 import UploadAgainButton from "../../components/UploadAgainButton";
+import LanguageButton from "../../components/LanguageButton";
 
 export default function UploadedPage() {
   const router = useRouter();
@@ -71,15 +72,16 @@ export default function UploadedPage() {
 
   return (
     <main
-      className="min-h-[100svh] overflow-auto"
+      className="min-h-[100svh] overflow-x-hidden py-4 sm:py-6"
       style={{
         backgroundImage: "url(/assets/bg-main.svg)",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
-      <div className="p-[clamp(12px,2.5vw,24px)]">
+      <div className="flex items-start justify-between px-[clamp(12px,2.5vw,24px)] pt-[clamp(12px,2.5vw,24px)]">
         <BackButton href="/upload" />
+        <LanguageButton />
       </div>
 
       <div className="flex flex-col items-center px-[clamp(12px,3vw,24px)] pt-[clamp(8px,2vh,24px)] pb-[clamp(12px,3vh,24px)]">
