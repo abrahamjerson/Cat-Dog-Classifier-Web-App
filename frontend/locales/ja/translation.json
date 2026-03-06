@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appTitle": "猫 - 犬 分類器",
+    "startClassifying": "分類を始める →",
+    "back": "戻る",
+    "uploadAgain": "もう一度アップロード",
+    "language": "言語",
+    "noImagePreview": "プレビュー画像がありません",
+    "confidence": "信頼度"
+  },
+  "home": {
+    "tagline": "写真をアップロードすると、モデルが犬か猫かを判定します！",
+    "cat": "猫",
+    "dog": "犬"
+  },
+  "upload": {
+    "clickToUpload": "クリックして画像をアップロード",
+    "hint": "PNG / JPG（最大10MB）"
+  },
+  "uploaded": {
+    "previewTitle": "画像プレビュー",
+    "success": "画像のアップロードに成功しました…",
+    "classifyImage": "画像を分類",
+    "classifying": "分類中…"
+  },
+  "result": {
+    "title": "分類結果",
+    "iAmCat": "🐱 猫です！",
+    "iAmDog": "🐶 犬です！"
+  },
+  "errors": {
+    "classifyFailed": "分類中にエラーが発生しました。"
+  }
+}

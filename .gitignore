@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.vercel/
+
+# Secrets
+hf_write_token.txt
+hf_write_token
+.env
+.env.*
