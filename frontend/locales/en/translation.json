@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appTitle": "Cat vs Dog Classifier",
+    "startClassifying": "Start Classifying →",
+    "back": "Back",
+    "uploadAgain": "Upload Again",
+    "language": "Language",
+    "noImagePreview": "No image preview",
+    "confidence": "Confidence"
+  },
+  "home": {
+    "tagline": "Upload a photo, and let our model determine if it’s a dog or a cat!",
+    "cat": "Cat",
+    "dog": "Dog"
+  },
+  "upload": {
+    "clickToUpload": "Click to upload an image",
+    "hint": "PNG, JPG up to 10MB"
+  },
+  "uploaded": {
+    "previewTitle": "Preview Image",
+    "success": "Image uploaded successfully...",
+    "classifyImage": "Classify Image",
+    "classifying": "Classifying..."
+  },
+  "result": {
+    "title": "Classification Result",
+    "iAmCat": "🐱 I am a Cat!",
+    "iAmDog": "🐶 I am a Dog!"
+  },
+  "errors": {
+    "classifyFailed": "Something went wrong while classifying."
+  }
+}

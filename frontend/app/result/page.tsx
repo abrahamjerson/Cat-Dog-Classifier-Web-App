@@ -1,17 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 import { useAppState } from "../../lib/appState";
-import { playResultSound } from "../../lib/sound";
+
+import AppTitle from "../../components/AppTitle";
+import BackButton from "../../components/BackButton";
+import UploadAgainButton from "../../components/UploadAgainButton";
 
 export default function ResultPage() {
   const router = useRouter();
+  const { t } = useTranslation();
 
   const { file, setFile, result, setResult } = useAppState();
-
   const [previewUrl, setPreviewUrl] = useState<string>("");
 
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -44,7 +47,6 @@ export default function ResultPage() {
     setResult(null);
     setFile(newFile);
     router.push("/uploaded");
-
     e.target.value = "";
   }
 
@@ -61,37 +63,14 @@ export default function ResultPage() {
       }}
     >
       <div className="p-[clamp(12px,2.5vw,24px)]">
-        <Link
-          href="/uploaded"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur shadow-md border border-black/10
-                     text-black/80 font-semibold transition-all duration-200 ease-out
-                     hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:shadow-md"
-        >
-          Back
-        </Link>
+        <BackButton href="/uploaded" />
       </div>
 
       <div className="flex flex-col items-center px-[clamp(12px,3vw,24px)] pt-[clamp(8px,2vh,24px)]">
-        <div className="flex items-center justify-center gap-[clamp(12px,4vw,40px)]">
-          <img
-            src="/assets/paw2-left.svg"
-            alt="paw left"
-            className="w-[clamp(24px,3vw,40px)] h-[clamp(24px,3vw,40px)]"
-          />
-
-          <h1 className="text-[clamp(22px,4vw,40px)] font-semibold bg-gradient-to-r from-purple-700 to-black bg-clip-text text-transparent">
-            Cat vs Dog Classifier
-          </h1>
-
-          <img
-            src="/assets/paw2-right.svg"
-            alt="paw right"
-            className="w-[clamp(24px,3vw,40px)] h-[clamp(24px,3vw,40px)]"
-          />
-        </div>
+        <AppTitle variant="main" />
 
         <h2 className="mt-[clamp(12px,3vh,40px)] text-[clamp(18px,3vw,30px)] font-extrabold bg-gradient-to-r from-purple-700 to-black bg-clip-text text-transparent">
-          Classification Result
+          {t("result.title")}
         </h2>
 
         <div className="mt-[clamp(12px,3vh,32px)] w-full max-w-5xl rounded-3xl bg-white/75 backdrop-blur shadow-xl p-[clamp(14px,2.5vw,32px)]">
@@ -100,12 +79,12 @@ export default function ResultPage() {
               {previewUrl ? (
                 <img
                   src={previewUrl}
-                  alt="result preview"
+                  alt={t("result.title")}
                   className="w-full max-h-[30svh] sm:max-h-[45svh] object-contain rounded-xl"
                 />
               ) : (
                 <div className="h-64 flex items-center justify-center text-black/60">
-                  No image preview
+                  {t("common.noImagePreview")}
                 </div>
               )}
             </div>
@@ -113,11 +92,11 @@ export default function ResultPage() {
             <div className="flex flex-col items-center md:items-start">
               <div className="w-full rounded-2xl p-[clamp(12px,2.5vw,24px)] shadow-lg border border-black/10 bg-white">
                 <div className="text-[clamp(20px,3vw,30px)] font-bold text-black">
-                  {isCat ? "🐱 I am a Cat!" : "🐶 I am Dog!"}
+                  {isCat ? t("result.iAmCat") : t("result.iAmDog")}
                 </div>
 
                 <div className="mt-3 text-[clamp(14px,2.2vw,18px)] font-semibold text-black/80">
-                  Confidence:{" "}
+                  {t("common.confidence")}:{" "}
                   <span className="font-extrabold">
                     {result?.confidence_percent.toFixed(2)}%
                   </span>
@@ -125,29 +104,22 @@ export default function ResultPage() {
 
                 {result?.probabilities && (
                   <div className="mt-3 text-[clamp(12px,1.8vw,14px)] font-semibold text-black/90">
-                    Cat:{" "}
+                    {t("home.cat")}:{" "}
                     {typeof result.probabilities.Cat === "number"
                       ? `${(result.probabilities.Cat * 100).toFixed(2)}%`
                       : "—"}
-                    {"  "}  |  {"  "}
-                    Dog:{" "}
+                    {"  "} | {"  "}
+                    {t("home.dog")}:{" "}
                     {typeof result.probabilities.Dog === "number"
                       ? `${(result.probabilities.Dog * 100).toFixed(2)}%`
                       : "—"}
                   </div>
                 )}
-
               </div>
 
-              <button
-                type="button"
-                onClick={openFilePicker}
-                className="mt-[clamp(12px,3vh,24px)] w-full sm:w-72 px-6 py-3 rounded-full font-semibold shadow-lg
-                           bg-gradient-to-r from-black to-red-500 text-white
-                           transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:shadow-lg"
-              >
-                Upload Again
-              </button>
+              <div className="mt-[clamp(12px,3vh,24px)] w-full flex justify-center md:justify-start">
+                <UploadAgainButton onClick={openFilePicker} />
+              </div>
 
               <input
                 ref={inputRef}
